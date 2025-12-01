@@ -105,6 +105,7 @@ async function processUploadedFiles(files: File[]) {
 // 删除图片
 function removeImage(index: number) {
   const image = images.value[index]
+  if (!image) return
   URL.revokeObjectURL(image.url)
   images.value.splice(index, 1)
 

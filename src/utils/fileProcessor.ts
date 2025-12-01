@@ -158,6 +158,8 @@ export function buildFolderTree(images: ImageFile[]): FolderStructure {
     // 构建文件夹层级
     for (let i = 0; i < pathParts.length; i++) {
       const folderName = pathParts[i]
+      if (!folderName) continue
+
       currentPath = currentPath ? `${currentPath}/${folderName}` : folderName
 
       if (!folderMap.has(currentPath)) {
